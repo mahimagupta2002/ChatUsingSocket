@@ -1,0 +1,289 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="au theme template">
+    <meta name="author" content="Hau Nguyen">
+    <meta name="keywords" content="au theme template">
+
+    <!-- Title Page-->
+    <title>Registration</title>
+
+    <!-- Fontfaces CSS-->
+    <link href="css/font-face.css" rel="stylesheet" media="all">
+    <link href="{% static 'dashboard/vendor/font-awesome-4.7/css/font-awesome.min.css' %} " rel="stylesheet"
+        media="all">
+    <link href="{% static 'dashboard/vendor/font-awesome-5/css/fontawesome-all.min.css' %} " rel="stylesheet"
+        media="all">
+    <link href="{% static 'dashboard/vendor/mdi-font/css/material-design-iconic-font.min.css' %} " rel="stylesheet"
+        media="all">
+
+    <!-- Bootstrap CSS-->
+    <link href="{% static 'dashboard/vendor/bootstrap-4.1/bootstrap.min.css' %} " rel="stylesheet" media="all">
+
+    <!-- {% static 'dashboard/' %} vendor CSS-->
+    <link href="{% static 'dashboard/vendor/animsition/animsition.min.css' %} " rel="stylesheet" media="all">
+    <link href="{% static 'dashboard/vendor/bootstrap-progressbar/bootstrap-progressbar-3.3.4.min.css' %} "
+        rel="stylesheet" media="all">
+    <link href="{% static 'dashboard/vendor/wow/animate.css' %} " rel="stylesheet" media="all">
+    <link href="{% static 'dashboard/vendor/css-hamburgers/hamburgers.min.css' %} " rel="stylesheet" media="all">
+    <link href="{% static 'dashboard/vendor/slick/slick.css' %} " rel="stylesheet" media="all">
+    <link href="{% static 'dashboard/vendor/select2/select2.min.css' %} " rel="stylesheet" media="all">
+    <link href="{% static 'dashboard/vendor/perfect-scrollbar/perfect-scrollbar.css' %} " rel="stylesheet" media="all">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.1.0/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+    <!-- Main CSS-->
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url(/static/dashboard/images/p-1.png);
+            background-size: cover;
+            background-position: center;
+            background-color: #1f2937;
+            background-blend-mode: overlay;
+        }
+
+        .wrapper {
+            width: 420px;
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, .2);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+            color: #fff;
+            border-radius: 10px;
+            padding: 40px;
+        }
+
+        .wrapper h1 {
+            font-size: 36px;
+            text-align: center;
+        }
+
+        .wrapper .input-box {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            margin: 30px 0;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            border: 2px solid rgba(255, 255, 255, .2);
+            border-radius: 40px;
+            font-size: 16px;
+            color: #fff;
+            padding: 20px 45px 20px 20px;
+        }
+
+        .input-box input:focus {
+            background-color: transparent;
+            color: #fff;
+        }
+
+        .input-box input::placeholder {
+            color: #fff;
+        }
+
+        .input-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: #8ea3e1;
+        }
+
+        .wrapper .remember-forgot {
+            display: flex;
+            justify-content: end;
+            font-size: 14.5px;
+            margin: -15px 0 15px;
+        }
+
+        .remember-forgot label input {
+            accent-color: #fff;
+            margin-right: 3px;
+        }
+
+        .remember-forgot a {
+            color: #fff;
+            text-decoration: none;
+
+        }
+
+        .remember-forgot a:hover {
+            color: #8ea3e1;
+        }
+
+        .login-btn {
+            border-radius: 40px;
+            background: linear-gradient(90deg,
+                    rgba(211, 223, 250, 1) 0%,
+                    rgba(215, 242, 241, 1) 100%);
+            color: #5e5873;
+            padding: 5px 20px;
+            border: 0;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            height: 50px;
+        }
+
+        .login-btn:hover {
+            text-decoration: none;
+            color: #5e5873;
+            -webkit-transform: translateY(-5px);
+            transform: translateY(-5px);
+        }
+        .login-btn:hover:before {
+            opacity: 1;
+            -webkit-transform: translateY(5px);
+            transform: translateY(5px);
+        }
+        .login-btn:before {
+            background: -webkit-radial-gradient(center,
+                    ellipse,
+                    #d3dffa 0%,
+                    rgba(0, 0, 0, 0) 80%);
+            background: radial-gradient(ellipse at center,
+                    #d3dffa 0%,
+                    rgba(0, 0, 0, 0) 80%);
+            content: "";
+            pointer-events: none;
+            position: absolute;
+            z-index: 99;
+            top: 100%;
+            left: 5%;
+            height: 10px;
+            width: 90%;
+            opacity: 0;
+            -webkit-transition-property: transform, opacity;
+            transition-property: transform, opacity;
+            transition: all 400ms ease;
+        }
+
+        .wrapper .register-link {
+            text-align: center;
+            font-size: 14.5px;
+            margin: 20px 0 15px;
+        }
+
+        .register-link p a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+
+        }
+
+        .register-link p a:hover {
+            text-decoration: underline;
+        }
+
+        .login-wrap img {
+            height: 100px;
+        }
+        .main-btn {
+            position: relative;
+        }
+        .form-control:focus {
+            background-color: unset !important;
+            box-shadow: none !important;
+            border-color:#d7f2f1;
+        }
+        button:focus {
+            outline: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="login-wrap text-center">
+                <a href="#">
+                    <img src="{% static 'dashboard/images/icon/live-chat.png' %}" alt="CoolAdmin">
+                </a>
+            </div>
+            <div class="input-box">
+                <input type="text" id="phone_number" name="phone_number" placeholder="Enter Phone Number" class="form-control" required> <i class="bx bxs-user"></i>
+            </div>
+            <div class="input-box">
+                <input type="email" id="email" name="email" placeholder="Enter Email" class="form-control" required> <i class="bx bxs-user"></i>
+            </div>
+            <div class="input-box">
+                <input type="text" id="full_name" name="full_name" placeholder="Enter Full Name" class="form-control" required> <i class="bx bxs-user"></i>
+            </div>
+            <div class="input-box">
+                <input type="password" id="password" name="password" required placeholder="Password" class="form-control "><i class='bx bxs-lock-alt'></i>
+            </div>
+            <div class="main-btn">
+                <button type="submit" class="login-btn">Register</button>
+            </div>
+            <!-- <div class="register-link">
+                <p>Dont't have an account? <a href="#"> Register</a></p>
+            </div> -->
+        </form>
+    </div>
+    <script>
+        window.setTimeout(function () {
+            $(".alert").fadeTo(500, 0).slideUp(500, function () {
+                $(this).remove();
+            });
+        }, 4000);  
+    </script>
+
+
+
+    <!-- Jquery JS-->
+    <script src="{% static 'dashboard/vendor/jquery-3.2.1.min.js' %} "></script>
+    <!-- Bootstrap JS-->
+    <script src="{% static 'dashboard/vendor/bootstrap-4.1/popper.min.js' %} "></script>
+    <script src="{% static 'dashboard/vendor/bootstrap-4.1/bootstrap.min.js' %} "></script>
+    <!-- {% static 'dashboard/' %} vendor JS       -->
+    <script src="{% static 'dashboard/vendor/slick/slick.min.js' %} ">
+    </script>
+    <script src="{% static 'dashboard/vendor/wow/wow.min.js' %} "></script>
+    <script src="{% static 'dashboard/vendor/animsition/animsition.min.js' %} "></script>
+    <script src="{% static 'dashboard/vendor/bootstrap-progressbar/bootstrap-progressbar.min.js' %} ">
+    </script>
+    <script src="{% static 'dashboard/vendor/counter-up/jquery.waypoints.min.js' %} "></script>
+    <script src="{% static 'dashboard/vendor/counter-up/jquery.counterup.min.js' %} ">
+    </script>
+    <script src="{% static 'dashboard/vendor/circle-progress/circle-progress.min.js' %} "></script>
+    <script src="{% static 'dashboard/vendor/perfect-scrollbar/perfect-scrollbar.js' %} "></script>
+    <script src="{% static 'dashboard/vendor/chartjs/Chart.bundle.min.js' %} "></script>
+    <script src="{% static 'dashboard/vendor/select2/select2.min.js' %} ">
+    </script>
+
+    <!-- Main JS-->
+    <script src="{% static 'dashboard/js/main.js' %}"></script>
+</body>
+
+</html>
+<!-- end document-->
