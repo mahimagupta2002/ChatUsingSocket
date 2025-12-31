@@ -535,17 +535,18 @@
                 const messagesDiv = document.getElementById("messages");
                 messagesDiv.innerHTML = "";
 
-                // 🔥 Load previous messages
-                const response = await fetch(`/chat/history/${activeUserId}/`);
-                const data = await response.json();
-
-                data.messages.forEach(msg => {
-                    addMessage(
-                        msg.from == CURRENT_USER_ID ? "me" : "them",
-                        msg.message,
-                        msg.created_at
-                    );
-                });
+                //Load previous messages
+                fetch(`/chat/history/${CURRENT_USER_ID}/${activeUserId}/`)
+                    .then(res => res.json())
+                    .then(data => {
+                        data.messages.forEach(msg => {
+                            addMessage(
+                                msg.from == CURRENT_USER_ID ? "me" : "them",
+                                msg.message,
+                                msg.created_at
+                            );
+                        });
+                    });
             });
         });
 
@@ -595,8 +596,6 @@
                 sendMessage();
             }
         });
-
-        // --- Event listeners ---
 
     </script>
 </body>

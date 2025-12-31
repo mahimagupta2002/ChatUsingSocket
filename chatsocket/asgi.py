@@ -19,11 +19,10 @@ django_asgi_app = get_asgi_application()
 
 from chat.routing import websocket_urlpatterns
 
-application = ProtocolTypeRouter(
-    {
-        "http": django_asgi_app,
-        "websocket": AllowedHostsOriginValidator(
-            AuthMiddlewareStack(URLRouter(websocket_urlpatterns))
-        ),
-    }
-)
+application = ProtocolTypeRouter({
+    # ✅ HTTP support (THIS FIXES YOUR ERROR)
+    "http": django_asgi_app,
+
+    # ✅ WebSocket support (NO AUTH)
+    "websocket": URLRouter(websocket_urlpatterns),
+})

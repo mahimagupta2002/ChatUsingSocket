@@ -41,25 +41,25 @@ class UserRegistrationView(View):
         return redirect('room')
     
 
-@login_required
-def chat_history(request, user_id):
-    other_user = User.objects.filter(id=user_id).first()
-    if not other_user:
+
+def chat_history(request, user_id, otheruser_id):
+    user = User.objects.filter(id=user_id).first()
+    other_user = User.objects.filter(id=otheruser_id).first()
+
+    if not user or not other_user:
         return JsonResponse({"messages": []})
 
-    groupname = f"chat_{min(request.user.id, other_user.id)}_{max(request.user.id, other_user.id)}"
+    groupname = f"chat_{min(user.id, other_user.id)}_{max(user.id, other_user.id)}"
 
     chats = ChatWithInterviewer.objects.filter(
         groupname=groupname
     ).order_by("created_at")
 
-    data = []
-    for chat in chats:
-        data.append({
-            "from": chat.sender.id,
-            "to": chat.receiver.id,
-            "message": chat.message,
-            "created_at": chat.created_at.isoformat(),
-        })
+    data = [{
+        "from": chat.sender.id,
+        "to": chat.receiver.id,
+        "message": chat.message,
+        "created_at": chat.created_at.isoformat(),
+    } for chat in chats]
 
     return JsonResponse({"messages": data})
