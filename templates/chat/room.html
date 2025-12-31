@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat App Project</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js"></script>
+    <link rel="stylesheet" href="{% static 'chat/styles.css' %}">
+    <script src="{% static 'chat/script.js' %}"></script>
 </head>
 
 <body>
@@ -507,7 +507,7 @@
     </script>
     <script>
 
-        const socket = new WebSocket("ws://192.168.1.88:8000/ws/chat/");
+        const socket = new WebSocket("ws://66.116.198.68:8788/ws/chat/");
         let activeUserId = null;
         let activeGroup = null;
 
