@@ -18,50 +18,50 @@ def room(request):
         print("API error:", e)
     return render(request, "chat/room.html", {'userdata':userdata})
 
-def chat_history(request, user_id, otheruser_id):
-    user = MongoUser.objects.filter(id=user_id).first()
-    other_user = MongoUser.objects.filter(id=otheruser_id).first()
+# def chat_history(request, user_id, otheruser_id):
+#     user = MongoUser.objects.filter(id=user_id).first()
+#     other_user = MongoUser.objects.filter(id=otheruser_id).first()
 
-    if not user or not other_user:
-        return JsonResponse({"messages": []})
+#     if not user or not other_user:
+#         return JsonResponse({"messages": []})
 
-    groupname = f"chat_{min(user.id, other_user.id)}_{max(user.id, other_user.id)}"
+#     groupname = f"chat_{min(user.id, other_user.id)}_{max(user.id, other_user.id)}"
 
-    chats = ChatMessage.objects.filter(
-        groupname=groupname
-    ).order_by("created_at")
+#     chats = ChatMessage.objects.filter(
+#         groupname=groupname
+#     ).order_by("created_at")
     
-    ChatMessage.objects.filter(
-        groupname=groupname,
-        receiver=user,
-        is_read=False
-    ).update(is_read=True)
+#     ChatMessage.objects.filter(
+#         groupname=groupname,
+#         receiver=user,
+#         is_read=False
+#     ).update(is_read=True)
 
-    data = [{
-        "from": chat.sender.id,
-        "to": chat.receiver.id,
-        "message": chat.message,
-        "created_at": chat.created_at.isoformat(),
-    } for chat in chats]
+#     data = [{
+#         "from": chat.sender.id,
+#         "to": chat.receiver.id,
+#         "message": chat.message,
+#         "created_at": chat.created_at.isoformat(),
+#     } for chat in chats]
 
-    return JsonResponse({"messages": data})
+#     return JsonResponse({"messages": data})
 
-def chat_count(request, user_id, otheruser_id):
-    user = MongoUser.objects.filter(id=user_id).first()
-    other_user = MongoUser.objects.filter(id=otheruser_id).first()
+# def chat_count(request, user_id, otheruser_id):
+#     user = MongoUser.objects.filter(id=user_id).first()
+#     other_user = MongoUser.objects.filter(id=otheruser_id).first()
 
-    if not user or not other_user:
-        return JsonResponse({"count": 0})
+#     if not user or not other_user:
+#         return JsonResponse({"count": 0})
 
-    groupname = f"chat_{min(user.id, other_user.id)}_{max(user.id, other_user.id)}"
+#     groupname = f"chat_{min(user.id, other_user.id)}_{max(user.id, other_user.id)}"
 
-    unread_count = ChatMessage.objects.filter(
-        groupname=groupname,
-        receiver=user,
-        is_read=False
-    ).count()
+#     unread_count = ChatMessage.objects.filter(
+#         groupname=groupname,
+#         receiver=user,
+#         is_read=False
+#     ).count()
 
-    return JsonResponse({
-        "message": "Unread Messages Count",
-        "count": unread_count
-    })
+#     return JsonResponse({
+#         "message": "Unread Messages Count",
+#         "count": unread_count
+#     })
