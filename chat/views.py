@@ -4,56 +4,38 @@ from django.contrib.auth import authenticate ,login as dj_login,logout as dj_log
 from .models import *
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
-
-class AdminLoginView(View):
-    def get(self,request):
-        return render(request,'chat/admin-login.html')
-    def post(self,request):
-        phone_number=request.POST.get('phone_number')
-        password=request.POST.get('password')
-        user= authenticate(request=request, phone_number=phone_number, password=password)
-        if user:
-            user=User.objects.get(phone_number=phone_number)
-            dj_login(request,user)
-            return redirect ('room')
-        return redirect('AdminLogin')
-    
-def index(request):
-    return render(request, "chat/index.html")
+import requests
 
 def room(request):
-    print(request.user.id)
-    userdata = User.objects.exclude(id=request.user.id)
+    url = "https://sisccltd.com/job_portal/api/getApplicantsListByJob/694a7607fe4af570049e298c"
+    userdata = []
+    try:
+        response = requests.get(url, timeout=10)
+        if response.status_code == 200:
+            data = response.json()
+            userdata = data.get("applicants", [])
+    except Exception as e:
+        print("API error:", e)
     return render(request, "chat/room.html", {'userdata':userdata})
 
-class UserRegistrationView(View):
-    def get(self,request):
-        return render(request,'chat/registrationUser.html')
-    def post(self,request):
-        full_name=request.POST.get('full_name')
-        email=request.POST.get('email')
-        phone_number=request.POST.get('phone_number')
-        password=request.POST.get('password')
-        userdata=User.objects.create_customer(user_type='Customer', phone_number=phone_number ,password=password)
-        userdata.full_name=full_name
-        userdata.email=email
-        userdata.save()
-        return redirect('room')
-    
-
-
 def chat_history(request, user_id, otheruser_id):
-    user = User.objects.filter(id=user_id).first()
-    other_user = User.objects.filter(id=otheruser_id).first()
+    user = MongoUser.objects.filter(id=user_id).first()
+    other_user = MongoUser.objects.filter(id=otheruser_id).first()
 
     if not user or not other_user:
         return JsonResponse({"messages": []})
 
     groupname = f"chat_{min(user.id, other_user.id)}_{max(user.id, other_user.id)}"
 
-    chats = ChatWithInterviewer.objects.filter(
+    chats = ChatMessage.objects.filter(
         groupname=groupname
     ).order_by("created_at")
+    
+    ChatMessage.objects.filter(
+        groupname=groupname,
+        receiver=user,
+        is_read=False
+    ).update(is_read=True)
 
     data = [{
         "from": chat.sender.id,
@@ -63,3 +45,23 @@ def chat_history(request, user_id, otheruser_id):
     } for chat in chats]
 
     return JsonResponse({"messages": data})
+
+def chat_count(request, user_id, otheruser_id):
+    user = MongoUser.objects.filter(id=user_id).first()
+    other_user = MongoUser.objects.filter(id=otheruser_id).first()
+
+    if not user or not other_user:
+        return JsonResponse({"count": 0})
+
+    groupname = f"chat_{min(user.id, other_user.id)}_{max(user.id, other_user.id)}"
+
+    unread_count = ChatMessage.objects.filter(
+        groupname=groupname,
+        receiver=user,
+        is_read=False
+    ).count()
+
+    return JsonResponse({
+        "message": "Unread Messages Count",
+        "count": unread_count
+    })

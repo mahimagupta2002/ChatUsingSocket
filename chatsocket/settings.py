@@ -88,14 +88,24 @@ CHANNEL_LAYERS = {
     },
 }
 
-AUTH_USER_MODEL = 'chat.User'
+# AUTH_USER_MODEL = 'chat.User'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'djongo',
+#         'NAME': 'job_portal',
+#         'CLIENT': {
+#             'host': 'mongodb+srv://root:root123@cluster0.nsmecmh.mongodb.net/job_portal?retryWrites=true&w=majority'
+#         },
+#         'ATOMIC_REQUESTS': False
+#     }
+# }
 
 STATIC_URL = '/static/'
 

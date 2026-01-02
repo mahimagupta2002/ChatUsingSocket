@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat App Project</title>
 </head>
+
 <body>
     <style>
         :root {
@@ -451,15 +452,28 @@
             </div>
             <div class="chat-list" id="chatList">
                 {% for data in userdata %}
-                <div class="chat-item" data-user-id="{{ data.id }}" data-user-name="{{ data.full_name }}">
+                <div class="chat-item" data-user-id="{{ data.applicant.userId }}"
+                    data-user-name="{{ data.applicant.first_name }} {{ data.applicant.last_name }}">
+
                     <div class="avatar">
-                        {{ data.full_name|slice:":1" }}
+                        {{ data.applicant.first_name|slice:":1" }}
                     </div>
+
                     <div class="chat-item-text">
-                        <div class="chat-name">{{ data.full_name }}</div>
-                        <div class="chat-last-msg">Click to chat</div>
+                        <div class="chat-name">
+                            {{ data.applicant.first_name }} {{ data.applicant.last_name }}
+                        </div>
+                        <div class="chat-last-msg">
+                            {{ data.status }}
+                        </div>
+                    </div>
+
+                    <div class="chat-meta">
+                        {{ data.appliedAt|date:"H:i" }}
                     </div>
                 </div>
+                {% empty %}
+                <p style="padding:10px;color:#9ca3af;">No applicants found</p>
                 {% endfor %}
             </div>
 
@@ -469,10 +483,10 @@
         <main class="chat-main">
             <header class="chat-header">
                 <div class="chat-header-main">
-                    <div class="avatar" id="activeAvatar">{{request.user.id}}</div>
+                    <div class="avatar" id="activeAvatar">694a7295fe4af570049e28d9</div>
                     <div class="chat-header-text">
                         <div class="chat-header-name" id="activeName">
-                            {{request.user.full_name}}
+                            Admin
                         </div>
                         <div class="chat-header-status" id="activeStatus">
                             Online • Practicing Socket
@@ -500,11 +514,12 @@
         </main>
     </div>
     <script>
-        const CURRENT_USER_ID = {{ request.user.id }};
+        const CURRENT_USER_ID = "694a66b6fe4af570049e25d5";
+        const CURRENT_JOB_ID = "694a7607fe4af570049e298c";
     </script>
     <script>
 
-        const socket = new WebSocket("ws://66.116.198.68:8788/ws/chat/");
+        const socket = new WebSocket("ws://127.0.0.1:8000/ws/chat/");
         let activeUserId = null;
         let activeGroup = null;
 
@@ -533,22 +548,8 @@
                 messagesDiv.innerHTML = "";
 
                 //Load previous messages
-                fetch(`/chat/history/${CURRENT_USER_ID}/${activeUserId}/`)
-                    .then(res => res.json())
-                    .then(data => {
-                        data.messages.forEach(msg => {
-                            addMessage(
-                                msg.from == CURRENT_USER_ID ? "me" : "them",
-                                msg.message,
-                                msg.created_at
-                            );
-                        });
-                    });
             });
         });
-
-
-
 
         // --- Send message ---
         function sendMessage() {
@@ -558,9 +559,10 @@
 
             socket.send(JSON.stringify({
                 type: "chat",
+                message: message,
                 from: CURRENT_USER_ID,
                 to: activeUserId,
-                message: message
+                jobId: CURRENT_JOB_ID, // ✅ REQUIRED
             }));
 
             input.value = "";
