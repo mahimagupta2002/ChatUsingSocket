@@ -26,7 +26,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
         sender_id = data.get("from")
         receiver_id = data.get("to")
         job_id = data.get("jobId")
-        room_name = f"chat_{min(sender_id, receiver_id)}_{max(sender_id, receiver_id)}"
+        room_name = data.get("group_name")
+        # room_name = f"chat_{min(sender_id, receiver_id)}_{max(sender_id, receiver_id)}"
         if room_name not in self.joined_rooms:
             await self.channel_layer.group_add(room_name, self.channel_name)
             self.joined_rooms.add(room_name)
